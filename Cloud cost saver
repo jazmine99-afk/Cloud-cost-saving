@@ -1,0 +1,23 @@
+print("=== Cloud Cost Saver ===")
+print("Finds idle servers and saves money\n")
+
+servers = [
+    {"name": "web-server-01", "cpu": 2, "cost_per_hour": 0.50},
+    {"name": "test-server-02", "cpu": 0, "cost_per_hour": 0.30},
+    {"name": "db-server-03", "cpu": 85, "cost_per_hour": 1.20},
+    {"name": "dev-server-04", "cpu": 1, "cost_per_hour": 0.40},
+]
+
+total_saved = 0
+
+for server in servers:
+    if server["cpu"] < 5:
+        saved = server["cost_per_hour"] * 8
+        total_saved += saved
+        print(f"💸 {server['name']} is IDLE (CPU {server['cpu']}%) - Shutting down!")
+        print(f"   Saved: ${saved:.2f} for tonight")
+    else:
+        print(f"✅ {server['name']} is BUSY (CPU {server['cpu']}%) - Keep running")
+
+print(f"\n🎉 Total saved tonight: ${total_saved:.2f}")
+print(f"Monthly saving: ${total_saved * 30:.2f}")
