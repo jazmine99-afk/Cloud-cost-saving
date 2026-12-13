@@ -1,0 +1,19 @@
+# Cloud Cost Saver
+
+## Problem
+Companies waste money leaving idle cloud servers running overnight.
+
+## Solution
+Python automation that checks CPU usage, identifies idle servers (CPU < 5%), and shuts them down automatically.
+
+## Features
+- Detects idle servers
+- Calculates money saved per night / per month
+- Audit log for every shutdown
+- Runs in Docker
+
+## Tech Used
+Python, Docker, GitHub Actions
+
+## Result
+Saves ~$200+ per month per idle server.
